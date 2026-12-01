@@ -14,6 +14,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 ### Security
 
+## [2.1.1] - 2026-12-01
+
+### Security
+- Rebuilt the image on a refreshed `nginx:1-alpine-slim` base (Alpine
+  3.24.2 → 3.24.4). No application or Dockerfile changes.
+- Remediated **all 17 vulnerabilities** reported by Trivy across every
+  severity (4 HIGH, 7 MEDIUM, 6 LOW) in the `v2.1.0` image; the `v2.1.1`
+  image scans clean (0 CVEs) on both `linux/amd64` and `linux/arm64`.
+- Alpine OS libraries patched by the new base: `libcrypto3`/`libssl3`
+  (3.5.10-r0), `musl`/`musl-utils` (1.2.6-r3) and `zlib` (1.4-r0).
+
+### Changed
+- Image published to ECR as a multi-architecture manifest
+  (`linux/amd64` + `linux/arm64`).
+
 ## [2.1.0] - 2026-10-16
 
 ### Fixed
@@ -273,7 +288,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - **Impact**: Most CVEs require parsing malicious PKCS#12, CMS, or timestamp files which are not used by this application
   - **Resolution**: Use `Dockerfile.amazonlinux` (version 1.0.1-al) which includes custom OpenSSL 3.6.1 build
 
-[Unreleased]: https://github.com/yourusername/yourrepo/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/yourusername/yourrepo/compare/v2.1.1...HEAD
+[2.1.1]: https://github.com/yourusername/yourrepo/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/yourusername/yourrepo/compare/v2.0.1...v2.1.0
 [2.0.1]: https://github.com/yourusername/yourrepo/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/yourusername/yourrepo/compare/v1.0.3...v2.0.0
